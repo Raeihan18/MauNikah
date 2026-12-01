@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <linearGradient id="groomBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ECFDF5"/>
+      <stop offset="100%" stop-color="#D1FAE5"/>
+    </linearGradient>
+  </defs>
+  <circle cx="60" cy="60" r="58" fill="url(#groomBg)" stroke="#064E3B" stroke-width="2"/>
+  <!-- Head -->
+  <circle cx="60" cy="45" r="22" fill="#064E3B"/>
+  <!-- Body / Suit -->
+  <path d="M25 106 C25 80, 42 70, 60 70 C78 70, 95 80, 95 106 Z" fill="#064E3B"/>
+  <!-- Tie / Lapel Accent -->
+  <polygon points="60,70 54,88 60,98 66,88" fill="#D6A441"/>
+  <circle cx="60" cy="74" r="3" fill="#FFFFFF"/>
+</svg>

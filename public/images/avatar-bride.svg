@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <linearGradient id="brideBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFBEB"/>
+      <stop offset="100%" stop-color="#FEF3C7"/>
+    </linearGradient>
+  </defs>
+  <circle cx="60" cy="60" r="58" fill="url(#brideBg)" stroke="#D6A441" stroke-width="2"/>
+  <!-- Veil outline / aura -->
+  <path d="M36 48 C36 28, 84 28, 84 48 C84 76, 76 96, 60 96 C44 96, 36 76, 36 48 Z" fill="#FDE68A" opacity="0.6"/>
+  <!-- Head -->
+  <circle cx="60" cy="45" r="20" fill="#92400E"/>
+  <!-- Body / Dress -->
+  <path d="M28 106 C28 80, 43 70, 60 70 C77 70, 92 80, 92 106 Z" fill="#92400E"/>
+  <!-- Tiara / Flower crown -->
+  <circle cx="53" cy="28" r="4" fill="#D6A441"/>
+  <circle cx="60" cy="25" r="5" fill="#D6A441"/>
+  <circle cx="67" cy="28" r="4" fill="#D6A441"/>
+  <!-- Necklace accent -->
+  <path d="M52 75 Q60 84 68 75" stroke="#D6A441" stroke-width="2" fill="none"/>
+</svg>
