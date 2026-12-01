@@ -461,10 +461,9 @@
     </div>
 </div>
 
-<!-- Main Section: 8 Cols (Stepper, Stats, Status) & 4 Cols (Undangan, Notifikasi) -->
-<div class="row g-4">
-    <!-- Left Column (8 Cols) -->
-    <div class="col-lg-8">
+<!-- Main Section: Tahapan, Statistik, & Status (Full Width) -->
+<div class="row g-4 mb-4">
+    <div class="col-12">
         <!-- 1. Tahapan Persiapan Pernikahan Stepper Card -->
         <div class="card card-custom p-4 mb-4" id="tahapan">
             <div class="d-flex justify-content-between align-items-center mb-4">
@@ -555,6 +554,7 @@
                     <span class="stepper-label">Jadwal & Penghulu</span>
                 </div>
             </div>
+        </div>
         </div>
 
         <!-- 2. Four Statistics Cards -->
@@ -779,57 +779,63 @@
             </div>
         </div>
     </div>
+</div>
 
-    <!-- Right Column (4 Cols): Undangan Digital & Notifikasi Terbaru -->
-    <div class="col-lg-4">
-        <!-- 1. Undangan Digital Saya Card -->
-        <div class="card card-custom p-4 mb-4">
-            <div class="d-flex align-items-center gap-2 mb-2">
-                <div class="p-2 rounded-3" style="background-color: #ECFDF5; color: #159568;">
-                    <i data-lucide="mail-heart" style="width: 20px; height: 20px;"></i>
-                </div>
-                <div>
-                    <h5 class="fw-bold mb-0 text-dark" style="font-size: 1.05rem;">Undangan Digital Saya</h5>
-                </div>
-            </div>
-            <p class="text-muted small mb-2">Bagikan undangan pernikahan Anda secara online dengan mudah.</p>
-
-            <!-- Elegant Wedding Visual Frame with Floral & Mosque Silhouette -->
-            <div class="invitation-visual-card">
-                <div class="d-flex justify-content-center mb-2">
-                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#D6A441" stroke-width="1.5">
-                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-                    </svg>
-                </div>
-                <h5 class="fw-bold text-dark mb-1" style="font-family: 'Plus Jakarta Sans', sans-serif;">
-                    @if(!empty($profile->groom_name) || !empty($profile->bride_name))
-                        {{ $profile->groom_nickname ?: ($profile->groom_name ? Str::words($profile->groom_name, 1, '') : 'Mempelai Pria') }} & {{ $profile->bride_nickname ?: ($profile->bride_name ? Str::words($profile->bride_name, 1, '') : 'Mempelai Wanita') }}
-                    @else
-                        <span class="text-muted fw-normal" style="font-size: 0.9rem;">Belum Diisi</span>
-                    @endif
-                </h5>
-                <small class="text-muted d-block mb-2">The Wedding Celebration</small>
-                
-                @if($invitation && $invitation->is_published)
-                    <div class="bg-white p-2 rounded-pill border small text-truncate mx-auto mb-2" style="max-width: 240px; font-size: 0.76rem;">
-                        <i data-lucide="link" style="width: 12px; height: 12px; display: inline-block; vertical-align: -1px; color: var(--mn-gold);"></i>
-                        <a href="{{ route('invitation.show', $invitation->slug) }}" target="_blank" class="text-dark fw-bold text-decoration-none">
-                            {{ url('/undangan/' . $invitation->slug) }}
-                        </a>
+<!-- Bottom Section (Side-by-Side): Undangan Digital Saya & Notifikasi Terbaru -->
+<div class="row g-4">
+    <!-- Left Column (6 Cols): Undangan Digital Saya Card -->
+    <div class="col-md-6">
+        <div class="card card-custom p-4 h-100 d-flex flex-column justify-content-between">
+            <div>
+                <div class="d-flex align-items-center gap-2 mb-2">
+                    <div class="p-2 rounded-3" style="background-color: #ECFDF5; color: #159568;">
+                        <i data-lucide="mail" style="width: 20px; height: 20px;"></i>
                     </div>
-                @endif
+                    <div>
+                        <h5 class="fw-bold mb-0 text-dark" style="font-size: 1.05rem;">Undangan Digital Saya</h5>
+                    </div>
+                </div>
+                <p class="text-muted small mb-2">Bagikan undangan pernikahan Anda secara online dengan mudah.</p>
+
+                <!-- Elegant Wedding Visual Frame with Floral & Mosque Silhouette -->
+                <div class="invitation-visual-card">
+                    <div class="d-flex justify-content-center mb-2">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#D6A441" stroke-width="1.5">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                    </div>
+                    <h5 class="fw-bold text-dark mb-1" style="font-family: 'Plus Jakarta Sans', sans-serif;">
+                        @if(!empty($profile->groom_name) || !empty($profile->bride_name))
+                            {{ $profile->groom_nickname ?: ($profile->groom_name ? Str::words($profile->groom_name, 1, '') : 'Mempelai Pria') }} & {{ $profile->bride_nickname ?: ($profile->bride_name ? Str::words($profile->bride_name, 1, '') : 'Mempelai Wanita') }}
+                        @else
+                            <span class="text-muted fw-normal" style="font-size: 0.9rem;">Belum Diisi</span>
+                        @endif
+                    </h5>
+                    <small class="text-muted d-block mb-2">The Wedding Celebration</small>
+                    
+                    @if($invitation && $invitation->is_published)
+                        <div class="bg-white p-2 rounded-pill border small text-truncate mx-auto mb-2" style="max-width: 340px; font-size: 0.76rem;">
+                            <i data-lucide="link" style="width: 12px; height: 12px; display: inline-block; vertical-align: -1px; color: var(--mn-gold);"></i>
+                            <a href="{{ route('invitation.show', $invitation->slug) }}" target="_blank" class="text-dark fw-bold text-decoration-none">
+                                {{ url('/undangan/' . $invitation->slug) }}
+                            </a>
+                        </div>
+                    @endif
+                </div>
             </div>
 
             <!-- Manage / Create Button -->
-            <div>
+            <div class="mt-3">
                 <a href="{{ route('pengantin.invitation') }}" class="btn w-100 text-white fw-bold py-2 shadow-sm" style="background-color: var(--mn-primary); border-radius: 50px; font-size: 0.9rem;">
                     Kelola Undangan <i data-lucide="arrow-right" style="width: 16px; height: 16px; display: inline-block; vertical-align: -2px;" class="ms-1"></i>
                 </a>
             </div>
         </div>
+    </div>
 
-        <!-- 2. Notifikasi Terbaru Card -->
-        <div class="card card-custom p-4">
+    <!-- Right Column (6 Cols): Notifikasi Terbaru Card -->
+    <div class="col-md-6">
+        <div class="card card-custom p-4 h-100">
             <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
                 <div class="d-flex align-items-center gap-2">
                     <div class="p-2 rounded-3" style="background-color: #FFFBEB; color: #D97706;">
